@@ -202,9 +202,9 @@
 <script setup lang="ts">
 import { ChevronDown, Plus, Trash } from '@lucide/vue'
 import { useI18n } from '../../utils/i18n'
-import { useDeviceFakerFormField } from '../../composables/useDeviceFakerForm'
+import { useRabbitFormField } from '../../composables/useRabbitForm'
 
-const formData = useDeviceFakerFormField()
+const formData = useRabbitFormField()
 
 const { t } = useI18n()
 

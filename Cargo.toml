@@ -1,9 +1,9 @@
 [workspace]
 members = ["xtask"]
-exclude = ["device_faker_cli"]
+exclude = ["rabbit_cli"]
 
 [package]
-name = "device_faker"
+name = "rabbit"
 version = "1.7.0"
 edition = "2024"
 authors = ["Seyud"]

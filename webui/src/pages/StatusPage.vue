@@ -58,14 +58,14 @@
               <Transition name="status-swap">
                 <span
                   v-if="configReady"
-                  key="device-faker-count"
+                  key="rabbit-count"
                   class="status-value status-value--resolved"
                 >
-                  {{ deviceFakerCountDisplay }}
+                  {{ rabbitCountDisplay }}
                 </span>
                 <span
                   v-else
-                  key="device-faker-count-skeleton"
+                  key="rabbit-count-skeleton"
                   class="status-value-skeleton status-value-skeleton--short"
                 ></span>
               </Transition>
@@ -164,8 +164,8 @@ const moduleVersionBuild = computed(() => {
   const match = v.match(/\((.+)\)/)
   return match ? match[1] : ''
 })
-const deviceFakerCountDisplay = computed(() =>
-  configReady.value ? String(configStore.deviceFakerCount) : '--'
+const rabbitCountDisplay = computed(() =>
+  configReady.value ? String(configStore.rabbitCount) : '--'
 )
 const templateCountDisplay = computed(() =>
   configReady.value ? String(configStore.templateCount) : '--'

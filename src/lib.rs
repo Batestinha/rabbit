@@ -33,20 +33,20 @@ use zygisk_api::{
     raw::ZygiskRaw,
 };
 
-pub(crate) const CONFIG_PATH: &str = "/data/adb/device_faker/config/config.toml";
+pub(crate) const CONFIG_PATH: &str = "/data/adb/rabbit/config/config.toml";
 
 /// 版本 banner 用的构建标识，格式为
 /// `v<版本> (<git hash>, built <YYYY-MM-DD HH:MM:SS ±HH:MM>) <上游仓库>`，例如
 /// `v1.7.0 (16e269f, built 2026-10-31 04:28:53 +08:00) <https://github.com/Seyud/device_faker>`。
 ///
-/// - `DF_GIT_HASH` / `DF_BUILD_EPOCH` 由 `build.rs` 在编译期注入（工作区脏会带 `-dirty`）；
+/// - `RABBIT_GIT_HASH` / `RABBIT_BUILD_EPOCH` 由 `build.rs` 在编译期注入（工作区脏会带 `-dirty`）；
 /// - 时间按**设备本地时区**渲染并附 UTC 偏移——真机上排查「时钟/时区」相关问题时，
 ///   能一眼看出这份日志是哪个构建、在什么本地时间编出来的；
 /// - 用 `localtime_r` 而不是引 `chrono`：这里只需要一个时间点，不值得为它加依赖。
 pub(crate) fn build_ident() -> String {
     let version = env!("CARGO_PKG_VERSION");
-    let hash = option_env!("DF_GIT_HASH").unwrap_or("unknown");
-    let built = option_env!("DF_BUILD_EPOCH")
+    let hash = option_env!("RABBIT_GIT_HASH").unwrap_or("unknown");
+    let built = option_env!("RABBIT_BUILD_EPOCH")
         .and_then(format_epoch_local)
         .unwrap_or_else(|| "unknown".to_string());
 
@@ -410,7 +410,7 @@ fn load_config_for(
     Ok(Some(Config::from_toml(&text)?))
 }
 
-/// 只在 companion 侧使用：读取 `/data/adb/device_faker/config/config.toml` 用于渲染 spec。
+/// 只在 companion 侧使用：读取 `/data/adb/rabbit/config/config.toml` 用于渲染 spec。
 /// 模块进程（zygote 域）读不到该路径，不会走到这里。
 pub(crate) fn load_config() -> anyhow::Result<Option<Config>> {
     if !Path::new(CONFIG_PATH).exists() {

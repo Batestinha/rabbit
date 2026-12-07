@@ -26,7 +26,7 @@ import type { InstalledApp } from '../types'
  * - 深链启动（`am start -d ...`，FollowDialog / TranslatorsDialog）
  * - 在线模板库的 curl/wget/busybox 兜底抓取（shell 无 CORS 限制）
  * - 「读当前设备配置」的 `getprop`（ZIP/属性→模板的转换已在
- *   `utils/propsToTemplate.ts` 里纯前端完成，不再调用 device_faker_cli）
+ *   `utils/propsToTemplate.ts` 里纯前端完成，不再调用 rabbit_cli）
  */
 
 type PackageQueryType = 'user' | 'system' | 'all'
@@ -250,7 +250,7 @@ function hasHeredocDelimiter(content: string, delimiter: string): boolean {
 }
 
 function pickHeredocDelimiter(content: string): string {
-  const base = 'EOF_DEVICE_FAKER'
+  const base = 'EOF_RABBIT'
   let delimiter = base
   let attempt = 0
   while (hasHeredocDelimiter(content, delimiter)) {

@@ -4,7 +4,7 @@
 # Device Faker: https://github.com/Seyud/device_faker
 
 """
-Device Faker WebUI 构建脚本
+Rabbit WebUI 构建脚本
 这个脚本自动化了 Vue.js 项目的常见构建任务
 """
 
@@ -345,7 +345,7 @@ class WebUIBuilder:
         return f"{total_size:.1f} TB"
 def main():
     """主函数"""
-    parser = argparse.ArgumentParser(description="Device Faker WebUI 构建脚本")
+    parser = argparse.ArgumentParser(description="Rabbit WebUI 构建脚本")
     parser.add_argument(
         "command",
         nargs='?',  # 可选参数

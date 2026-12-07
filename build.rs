@@ -48,13 +48,13 @@ fn emit_build_ident() {
         .map(|s| !s.is_empty())
         .unwrap_or(false);
     let ident = if dirty { format!("{hash}-dirty") } else { hash };
-    println!("cargo:rustc-env=DF_GIT_HASH={ident}");
+    println!("cargo:rustc-env=RABBIT_GIT_HASH={ident}");
 
     let epoch = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_secs())
         .unwrap_or(0);
-    println!("cargo:rustc-env=DF_BUILD_EPOCH={epoch}");
+    println!("cargo:rustc-env=RABBIT_BUILD_EPOCH={epoch}");
 }
 
 /// 跑 git 并取 stdout（trim 后）。git 不可用 / 非 git 源码树时返回 `None`。

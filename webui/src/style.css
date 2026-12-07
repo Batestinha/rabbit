@@ -688,7 +688,7 @@ div.el-message-box__wrapper > div.el-message-box {
  * 只作用于两种长表单弹窗（应用配置 / 模板编辑，SettingsPage 的转换结果弹窗
  * 复用 .template-dialog 类），其它短弹窗不受影响。
  * 整行元素用 .form-block / .form-item-wide 铺满两列；「manufacturer + brand」
- * 的 flex 外壳由 DeviceFakerFormFields 自己 display:contents 拆掉。
+ * 的 flex 外壳由 RabbitFormFields 自己 display:contents 拆掉。
  */
 @media (min-width: 900px) {
   .app-config-dialog .el-form,
